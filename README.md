@@ -65,7 +65,6 @@ SpaceX-Commercial-Operations-Dashboard/
 │   └── cores.csv                # Rocket core data
 
 ```
-
 ## 🔧 Technical Implementation
 
 ### Data Sources
@@ -93,6 +92,113 @@ SpaceX-Commercial-Operations-Dashboard/
 - **Fact Table**: Launches (primary transaction data)
 - **Dimension Tables**: Rockets, Customers, Launch Sites, Date Hierarchy
 - **Relationships**: Star schema optimized for analytical queries
+
+## 📊 DAX Calculations Reference
+
+### Calculated Columns
+
+#### Launches Table
+```dax
+// Mission outcome classification
+Mission_Outcome = 
+VAR s = [Success]
+RETURN IF(s = TRUE(), "Success", IF(s = FALSE(), "Failure", "Unknown"))
+
+// Extract launch year for time-based analysis
+Launch_Year = YEAR([Launch_Date])
+
+// Cost categorization for business analysis
+Launch_Cost_Category = 
+SWITCH(TRUE(),
+    Launches[rocket] = "falcon1", "Low Cost",
+    Launches[rocket] = "falcon9", "Medium Cost", 
+    Launches[rocket] = "falconheavy", "High Cost",
+    "Unknown"
+)
+```
+
+#### Cores Table
+```dax
+// Reusability flag for cost analysis
+Core_Reused_Flag = IF([reuse_count] > 0, "Reused", "New")
+```
+
+### Key Performance Measures
+
+#### Primary Business KPIs
+```dax
+// Total mission count for operational scale
+Total_Missions = DISTINCTCOUNT(Launches[launch_id])
+
+// Critical success rate metric for stakeholder confidence
+Success_Rate = 
+DIVIDE(
+    CALCULATE(COUNTROWS(Launches), Launches[Success] = TRUE()),
+    COUNTROWS(Launches),
+    0
+)
+
+// Average payload capacity utilization
+Avg_Payload_Mass = AVERAGE(Payloads[mass_kg])
+
+// Cost efficiency metric
+Avg_Cost_Per_Launch = AVERAGE(Rockets[cost_per_launch])
+```
+
+#### Advanced Analytics Measures
+```dax
+// Year-over-year performance trend
+Performance_Trend_YoY = 
+VAR CurrentYearLaunches = 
+    CALCULATE([Total_Missions], YEAR(Launches[Launch_Date]) = YEAR(TODAY()))
+VAR PreviousYearLaunches = 
+    CALCULATE([Total_Missions], YEAR(Launches[Launch_Date]) = YEAR(TODAY()) - 1)
+RETURN 
+    DIVIDE(CurrentYearLaunches - PreviousYearLaunches, PreviousYearLaunches, 0) * 100
+
+// Mission efficiency index for resource optimization
+Mission_Efficiency_Index = 
+DIVIDE(
+    COUNTROWS(FILTER(Launches, Launches[Success] = TRUE())),
+    DISTINCTCOUNT(Launches[rocket]),
+    0
+)
+
+// Stakeholder ROI metric
+Stakeholder_ROI_Metric = 
+DIVIDE(
+    CALCULATE(AVERAGE(Payloads[mass_kg]), Launches[Success] = TRUE()),
+    CALCULATE(COUNT(Launches[launch_id])),
+    0
+)
+```
+
+#### Financial Analysis Measures (Optional)
+```dax
+// Total contract value (if data available)
+Total_Contract_Value = SUM(Launches[contract_value_usd])
+
+// Profit margin analysis
+Profit_Margin = 
+IF(
+    ISBLANK(SUM(Launches[contract_value_usd])) || ISBLANK(SUM(Rockets[cost_per_launch])),
+    BLANK(),
+    SUM(Launches[contract_value_usd]) - SUM(Rockets[cost_per_launch])
+)
+
+// Payload utilization efficiency
+Payload_Utilization = 
+VAR totalPayload = SUM(Payloads[mass_kg])
+VAR totalCapacity = SUM(Rockets[mass_kg])
+RETURN IF(totalCapacity = 0, BLANK(), DIVIDE(totalPayload, totalCapacity, 0))
+```
+
+### Implementation Notes
+- **Table References**: Replace `Launches` with your actual table name if different (e.g., `Query1`)
+- **Measure Creation**: Create measures one at a time using Home → New Measure
+- **Column Creation**: Add calculated columns via right-click → New Column on target table
+- **Formatting**: Set `Success_Rate` to percentage format in the formatting pane
+- **Error Handling**: All measures include division by zero protection using DIVIDE() function
 
 ## 📈 Key Data Analysis Outcomes
 
@@ -201,4 +307,5 @@ SpaceX-Commercial-Operations-Dashboard/
 For questions, feature requests, or technical support, please open an issue in this repository.
 
 ---
+
 *This dashboard represents a comprehensive business intelligence solution, transforming raw operational data into strategic business insights that drive SpaceX's continued market leadership in commercial space operations.*
