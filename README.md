@@ -1,8 +1,10 @@
-# SpaceX Commercial Operations Dashboard - GUVI Project
+# SpaceX Commercial Operations Dashboard
 
 ## 🚀 Project Overview
 
 This Power BI dashboard provides comprehensive business intelligence for SpaceX's commercial space operations, designed to support executive decision-making and strategic planning. The dashboard analyzes 121+ missions from 2006-2021, delivering actionable insights into launch performance, market trends, and operational efficiency.
+
+![Dashboard Preview](SpaceX_Dashboard.png)
 
 ## 📊 Key Business Metrics Achieved
 
@@ -53,27 +55,15 @@ This Power BI dashboard provides comprehensive business intelligence for SpaceX'
 SpaceX-Commercial-Operations-Dashboard/
 │
 ├── README.md                          # Project documentation
-├── dashboard-preview.png              # Dashboard screenshot
-├── SpaceX_Dashboard.pbix             # Power BI dashboard file
+├── SpaceX_Dashboard.png              # Dashboard screenshot
+├── SpaceXDataAnalysis.pbix             # Power BI dashboard file
 │
 ├── data/
-│   ├── raw/                          # Original datasets
-│   │   ├── launches.csv              # Launch mission data
-│   │   ├── rockets.csv               # Rocket specifications
-│   │   ├── payloads.csv             # Payload information
-│   │   └── cores.csv                # Rocket core data
-│   │
-│   └── processed/                    # Cleaned data files
-│       └── spacex_cleaned.csv        # Final processed dataset
-│
-├── docs/
-│   ├── data-model-diagram.png        # Database relationships
-│   ├── dax-formulas.md              # DAX calculations reference
-│   └── business-requirements.md      # Stakeholder requirements
-│
-└── assets/
-    ├── spacex-logo.png              # Dashboard branding
-    └── color-theme.json             # Custom color palette
+│   ├── launches.csv              # Launch mission data
+│   ├── rockets.csv               # Rocket specifications
+│   ├── payloads.csv             # Payload information
+│   └── cores.csv                # Rocket core data
+
 ```
 
 ## 🔧 Technical Implementation
@@ -211,5 +201,4 @@ SpaceX-Commercial-Operations-Dashboard/
 For questions, feature requests, or technical support, please open an issue in this repository.
 
 ---
-
 *This dashboard represents a comprehensive business intelligence solution, transforming raw operational data into strategic business insights that drive SpaceX's continued market leadership in commercial space operations.*
