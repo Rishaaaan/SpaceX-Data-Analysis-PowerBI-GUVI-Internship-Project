@@ -1,0 +1,30 @@
+manufacturer,segment
+NASA,Government
+USAF,Government
+US Space Force,Government
+NRO,Government
+ESA,Government
+JAXA,Government
+Roscosmos,Government
+NOAA,Government
+Commercial Resupply Services,Government
+Iridium,Commercial
+SES,Commercial
+Inmarsat,Commercial
+Intelsat,Commercial
+Eutelsat,Commercial
+SiriusXM,Commercial
+Turksat,Commercial
+Amos,Commercial
+Kacific,Commercial
+Telkom,Commercial
+ABS,Commercial
+Globalstar,Commercial
+Anasis,Government
+OneWeb,Commercial
+Starlink,Commercial
+Space Adventures,Tourism
+Axiom Space,Tourism
+Inspiration4,Tourism
+Private Customer,Tourism
+Other,Commercial

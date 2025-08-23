@@ -1,0 +1,29 @@
+{
+  "$schema": "https://powerbi.com/product/schema#theme",
+  "name": "SpaceX Night Sky",
+  "dataColors": ["#3B82F6", "#22D3EE", "#F59E0B", "#10B981", "#A78BFA", "#F43F5E"],
+  "background": "#0A0F2C",
+  "foreground": "#E6F0FF",
+  "tableAccent": "#3B82F6",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{ "color": { "solid": { "color": "#E6F0FF" } }, "fontSize": 12 }],
+        "labels": [{ "color": { "solid": { "color": "#BFD7FF" } }, "fontSize": 11 }],
+        "background": [{ "show": true, "color": { "solid": { "color": "#0A0F2C" } }, "transparency": 10 }]
+      }
+    },
+    "card": {
+      "*": {
+        "categoryLabels": [{ "color": { "solid": { "color": "#BFD7FF" } }, "fontSize": 12 }],
+        "labels": [{ "color": { "solid": { "color": "#E6F0FF" } }, "fontSize": 32 }]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [{ "foreground": { "solid": { "color": "#E6F0FF" } } }],
+        "header": [{ "foreground": { "solid": { "color": "#E6F0FF" } }, "fontSize": 12 }]
+      }
+    }
+  }
+}
